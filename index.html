@@ -1,805 +1,880 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shukrona File 💜</title>
+<title>Shukrona App 💜</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#f5f0ff;
- font-family:Arial,sans-serif;
- color:#392d50;
+  margin:0;background:linear-gradient(135deg,#f8f5ff,#eee5ff);
+  font-family:Arial,sans-serif;color:#392d50
 }
 header{
- background:linear-gradient(120deg,#8056b8,#a987d8);
- color:white;
- text-align:center;
- padding:28px 15px;
+  background:linear-gradient(120deg,#7041a5,#a987d8);
+  color:white;text-align:center;padding:35px 15px;
+  box-shadow:0 5px 20px #7651a530
 }
-header h1{margin:0;font-size:30px}
-.container{max-width:900px;margin:25px auto;padding:12px}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0 0;opacity:.9}
+.container{max-width:950px;margin:28px auto;padding:14px}
 .card{
- background:white;
- padding:24px;
- border-radius:20px;
- margin-bottom:20px;
- box-shadow:0 7px 25px #7651a51a;
+  background:white;padding:25px;border-radius:20px;
+  margin-bottom:20px;box-shadow:0 8px 28px #7651a51c;
+  border:1px solid #eee5fa
 }
 h2{color:#8056b8;margin-top:0}
+h3{color:#68429c}
 input,select,textarea{
- width:100%;
- padding:13px;
- margin:8px 0 16px;
- border:1px solid #ddd1ef;
- border-radius:11px;
- font-size:15px;
- background:white;
+  width:100%;padding:14px;margin:9px 0 17px;
+  border:1px solid #ded1ef;border-radius:12px;
+  font-size:15px;background:white;color:#392d50
 }
-textarea{min-height:90px;resize:vertical}
-label{font-weight:bold}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:#9869ca;
+  box-shadow:0 0 0 3px #9869ca20
+}
+textarea{min-height:100px;resize:vertical}
+label{font-weight:bold;font-size:14px}
 button{
- background:#8056b8;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:10px;
- cursor:pointer;
- margin:4px;
+  background:linear-gradient(120deg,#8056b8,#9b75cb);
+  color:white;border:0;padding:13px 19px;border-radius:12px;
+  cursor:pointer;margin:5px;font-weight:bold
 }
-button:hover{background:#68429c}
+button:hover{filter:brightness(.94)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#eee5fa;color:#573b7b}
 .hidden{display:none!important}
 .order{
- border:1px solid #e5d9f5;
- border-radius:13px;
- padding:16px;
- margin:13px 0;
+  border:1px solid #e5d9f5;border-radius:16px;
+  padding:18px;margin:15px 0;background:white
 }
-.price{
- font-size:22px;
- font-weight:bold;
- color:#8056b8;
- margin:12px 0;
-}
+.price{font-size:22px;font-weight:bold;color:#8056b8;margin:15px 0}
 .small{font-size:13px;color:#827795}
 .message{margin-top:12px;overflow-wrap:anywhere}
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
-.nav button{flex:1}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.nav button{flex:1;min-width:140px}
 .status{
- display:inline-block;
- padding:6px 10px;
- border-radius:8px;
- background:#f0e8fb;
- color:#68429c;
- font-size:13px;
+  display:inline-block;padding:7px 12px;border-radius:20px;
+  background:#f0e8fb;color:#68429c;font-size:13px
+}
+.payment{
+  background:#f7f1ff;border:1px solid #dfcff4;
+  border-radius:15px;padding:17px;margin:14px 0
+}
+.cardnumber{
+  font-size:22px;font-weight:bold;letter-spacing:1px;
+  overflow-wrap:anywhere;color:#68429c;margin:12px 0
+}
+hr{border:0;border-top:1px solid #eee5fa;margin:18px 0}
+@media(max-width:600px){
+  .container{padding:10px;margin:12px auto}
+  .card{padding:18px;border-radius:16px}
+  header h1{font-size:26px}
+  button{width:100%;margin:5px 0}
+  .nav button{width:auto}
+  .cardnumber{font-size:19px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>Shukrona File 💜</h1>
- <p>Sifatli xizmat — qulay narx — ishonchli natija</p>
+  <h1>Shukrona App 💜</h1>
+  <p>Barcha o‘quv xizmatlari bir joyda</p>
 </header>
 
 <div class="container">
 
-<!-- BOSHLANISH -->
 <section class="card" id="start">
- <h2>Xush kelibsiz!</h2>
- <p>Shukrona File platformasiga xush kelibsiz.</p>
- <button onclick="showPage('studentLogin')">O‘quvchi</button>
- <button onclick="showPage('adminLogin')">Administrator</button>
+  <h2>Xush kelibsiz!</h2>
+  <p>Shukrona App platformasiga xush kelibsiz.</p>
+  <button onclick="showPage('studentLogin')">O‘quvchi</button>
+  <button onclick="showPage('adminLogin')">Administrator</button>
 </section>
 
-<!-- O‘QUVCHI KIRISH -->
 <section class="card hidden" id="studentLogin">
- <h2>O‘quvchi kabinetiga kirish</h2>
-
- <label>Ismingiz</label>
- <input id="firstName" placeholder="Ismingiz">
-
- <label>Familiyangiz</label>
- <input id="lastName" placeholder="Familiyangiz">
-
- <button onclick="enterStudent()">Kirish</button>
- <button class="secondary" onclick="showPage('start')">Orqaga</button>
- <p id="studentLoginMessage" class="message"></p>
+  <h2>O‘quvchi kabinetiga kirish</h2>
+  <label>Ismingiz</label>
+  <input id="firstName" placeholder="Ismingiz">
+  <label>Familiyangiz</label>
+  <input id="lastName" placeholder="Familiyangiz">
+  <button onclick="enterStudent()" id="studentLoginBtn">Kirish</button>
+  <button class="secondary" onclick="showPage('start')">Orqaga</button>
+  <p id="studentLoginMessage" class="message"></p>
 </section>
 
-<!-- O‘QUVCHI PANEL -->
 <section class="hidden" id="studentPanel">
-
- <div class="card">
-  <h2>O‘quvchi kabineti 💜</h2>
-  <p id="studentFullName"></p>
-  <button class="secondary" onclick="logout()">Chiqish</button>
- </div>
-
- <div class="card">
-  <div class="nav">
-   <button onclick="studentTab('newOrder')">Buyurtma berish</button>
-   <button onclick="studentTab('myOrdersSection')">Buyurtmalarim</button>
+  <div class="card">
+    <h2>O‘quvchi kabineti 💜</h2>
+    <p id="studentFullName"></p>
+    <button class="secondary" onclick="logout()">Chiqish</button>
   </div>
 
-  <div id="newOrder">
-   <h2>Yangi buyurtma</h2>
+  <div class="card">
+    <div class="nav">
+      <button onclick="studentTab('newOrder')">Buyurtma berish</button>
+      <button onclick="studentTab('myOrdersSection')">Buyurtmalarim</button>
+    </div>
 
-   <label>Xizmat turini tanlang</label>
-   <select id="service" onchange="serviceChanged()">
-    <option value="">Tanlang</option>
-    <option value="Slayd">Slayd</option>
-    <option value="Referat">Referat</option>
-    <option value="Mustaqil ish">Mustaqil ish</option>
-    <option value="Test">Test</option>
-    <option value="Boshqa xizmat">Boshqa xizmat</option>
-   </select>
+    <div id="newOrder">
+      <h2>Yangi buyurtma</h2>
+      <label>Xizmat turini tanlang</label>
+      <select id="service" onchange="serviceChanged()">
+        <option value="">Tanlang</option>
+        <option value="Slayd">Slayd</option>
+        <option value="Referat">Referat</option>
+        <option value="Mustaqil ish">Mustaqil ish</option>
+        <option value="Test">Test tuzish</option>
+        <option value="Maqola">Maqola</option>
+        <option value="Taqdimot dizayni">Taqdimot dizayni</option>
+        <option value="Boshqa xizmat">Boshqa xizmat</option>
+      </select>
 
-   <div id="slideOptions" class="hidden">
-    <label>Slayd sonini tanlang</label>
-    <select id="slideCount" onchange="calculatePrice()">
-     <option value="">Tanlang</option>
-     <option value="10">10 ta — 5 000 so‘m</option>
-     <option value="15">15 ta — 10 000 so‘m</option>
-     <option value="20">20 ta — 15 000 so‘m</option>
-     <option value="30">30 ta — 20 000 so‘m</option>
-    </select>
-   </div>
+      <div id="slideOptions" class="hidden">
+        <label>Slayd soni</label>
+        <select id="slideCount" onchange="calculatePrice()">
+          <option value="">Tanlang</option>
+          <option value="10">10 ta — 5 000 so‘m</option>
+          <option value="15">15 ta — 10 000 so‘m</option>
+          <option value="20">20 ta — 15 000 so‘m</option>
+          <option value="30">30 ta — 20 000 so‘m</option>
+        </select>
+      </div>
 
-   <div class="price" id="priceText">Narxi: 0 so‘m</div>
+      <div class="price" id="priceText">Narxi: 0 so‘m</div>
+      <label>Mavzu</label>
+      <input id="topic" placeholder="Mavzuni kiriting">
+      <label>Qo‘shimcha talablar</label>
+      <textarea id="description" placeholder="Topshiriq haqida yozing"></textarea>
+      <label>Yakuniy format</label>
+      <select id="format">
+        <option value="">Tanlang</option>
+        <option>PDF</option>
+        <option>Word</option>
+        <option>PowerPoint</option>
+        <option>ZIP</option>
+      </select>
+      <label>Topshiriqqa tegishli fayl yoki rasm</label>
+      <input type="file" id="sourceFile" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip">
+      <button id="sendButton" onclick="sendOrder()">Buyurtmani yuborish</button>
+      <p id="studentMessage" class="message"></p>
+    </div>
 
-   <label>Mavzu</label>
-   <input id="topic" placeholder="Mavzuni kiriting">
-
-   <label>Qo‘shimcha ma’lumot</label>
-   <textarea id="description" placeholder="Topshiriq haqida yozing"></textarea>
-
-   <label>Yakuniy format</label>
-   <select id="format">
-    <option value="">Tanlang</option>
-    <option>PDF</option>
-    <option>Word</option>
-    <option>PowerPoint</option>
-    <option>ZIP</option>
-   </select>
-
-   <label>Topshiriq fayli (ixtiyoriy)</label>
-   <input type="file" id="orderFile">
-
-   <button id="sendButton" onclick="sendOrder()">Buyurtmani yuborish</button>
-   <p id="studentMessage" class="message"></p>
+    <div id="myOrdersSection" class="hidden">
+      <h2>Buyurtmalarim</h2>
+      <button onclick="loadMyOrders()">Yangilash</button>
+      <div id="myOrders"></div>
+    </div>
   </div>
-
-  <div id="myOrdersSection" class="hidden">
-   <h2>Buyurtmalarim</h2>
-   <button onclick="loadMyOrders()">Yangilash</button>
-   <div id="myOrders"></div>
-  </div>
- </div>
-
- <div class="card">
-  <h2>Aloqa</h2>
-  <p>Buyurtmangiz holatini “Buyurtmalarim” bo‘limidan kuzating.</p>
-  <p class="small">Tayyor fayllaringiz ham shu bo‘limda chiqadi.</p>
- </div>
-
 </section>
 
-<!-- ADMIN KIRISH -->
 <section class="card hidden" id="adminLogin">
- <h2>Administrator kirishi</h2>
-
- <label>Email</label>
- <input id="adminEmail" type="email" placeholder="Admin email">
-
- <label>Parol</label>
- <input id="adminPassword" type="password" placeholder="Parol">
-
- <button onclick="enterAdmin()">Kirish</button>
- <button class="secondary" onclick="showPage('start')">Orqaga</button>
- <p id="adminMessage" class="message"></p>
+  <h2>Administrator kirishi</h2>
+  <label>Email</label>
+  <input id="adminEmail" type="email" placeholder="Admin email">
+  <label>Parol</label>
+  <input id="adminPassword" type="password" placeholder="Parol">
+  <button onclick="enterAdmin()">Kirish</button>
+  <button class="secondary" onclick="showPage('start')">Orqaga</button>
+  <p id="adminMessage" class="message"></p>
 </section>
 
-<!-- ADMIN PANEL -->
 <section class="hidden" id="adminPanel">
- <div class="card">
-  <h2>Administrator paneli 👑</h2>
-  <button class="secondary" onclick="logout()">Chiqish</button>
- </div>
+  <div class="card">
+    <h2>Administrator paneli 👑</h2>
+    <button class="secondary" onclick="logout()">Chiqish</button>
+  </div>
 
- <div class="card">
-  <h2>Barcha buyurtmalar</h2>
-  <button onclick="loadAllOrders()">Yangilash</button>
-  <div id="allOrders"></div>
- </div>
+  <div class="card">
+    <h2>To‘lov kartasi sozlamalari</h2>
+    <p class="small">Karta ma’lumotlarini kiriting. Ular to‘lov kutilayotgan buyurtmada o‘quvchiga ko‘rinadi.</p>
+    <label>Karta raqami</label>
+    <input id="adminCardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+    <label>Karta egasining ism-familiyasi</label>
+    <input id="adminCardName" placeholder="ISM FAMILIYA">
+    <button onclick="saveCardSettings()">Karta ma’lumotlarini saqlash</button>
+    <p id="cardSettingsMessage" class="message"></p>
+  </div>
+
+  <div class="card">
+    <h2>Barcha buyurtmalar</h2>
+    <button onclick="loadAllOrders()">Yangilash</button>
+    <div id="allOrders"></div>
+  </div>
 </section>
 
 </div>
 
 <script>
-/* SUPABASE ULANISHI */
-const SUPABASE_URL =
-"https://pxlioutsmdmhnydoolsw.supabase.co";
+/* SUPABASE SOZLAMALARI */
+const SUPABASE_URL="https://pxlioutsmdmhnydoolsw.supabase.co";
+const SUPABASE_KEY="sb_publishable_NoQBiQSKCIf5gae5rOSDRw_fo9AidiN";
 
-/* Bu yerga o‘zingdagi avvalgi Publishable Key’ni qo‘y */
-const SUPABASE_KEY = "sb_publishable_NoQBiQSKCIf5gae5rOSDRw_fo9AidiN";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+let currentUser=null;
+let studentFirst="";
+let studentLast="";
 
-let currentUser = null;
-let studentFirst = "";
-let studentLast = "";
+/* XIZMAT NARXLARI */
+const servicePrices={
+  "Referat":10000,
+  "Mustaqil ish":10000,
+  "Test":5000,
+  "Maqola":30000,
+  "Taqdimot dizayni":10000
+};
 
-/* SAHIFALARNI ALMASHTIRISH */
+function money(n){
+  return Number(n||0).toLocaleString("uz-UZ")+" so‘m";
+}
+
 function showPage(id){
- document.querySelectorAll(".container > section").forEach(section=>{
-  section.classList.add("hidden");
- });
- document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".container>section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
 }
 
-/* O‘QUVCHI BO‘LIMLARI */
 function studentTab(id){
- document.getElementById("newOrder").classList.add("hidden");
- document.getElementById("myOrdersSection").classList.add("hidden");
- document.getElementById(id).classList.remove("hidden");
-
- if(id==="myOrdersSection"){
-  loadMyOrders();
- }
+  document.getElementById("newOrder").classList.add("hidden");
+  document.getElementById("myOrdersSection").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+  if(id==="myOrdersSection")loadMyOrders();
 }
 
-/* SLAYD NARXLARI */
 function serviceChanged(){
- const isSlide =
-  document.getElementById("service").value==="Slayd";
-
- document.getElementById("slideOptions")
-  .classList.toggle("hidden",!isSlide);
-
- document.getElementById("slideCount").value="";
- calculatePrice();
+  const service=document.getElementById("service").value;
+  document.getElementById("slideOptions").classList.toggle("hidden",service!=="Slayd");
+  document.getElementById("slideCount").value="";
+  calculatePrice();
 }
 
 function calculatePrice(){
- const service=document.getElementById("service").value;
- const count=document.getElementById("slideCount").value;
+  const service=document.getElementById("service").value;
+  const count=document.getElementById("slideCount").value;
+  let price=servicePrices[service]||0;
 
- let price=0;
+  if(service==="Slayd"){
+    const prices={"10":5000,"15":10000,"20":15000,"30":20000};
+    price=prices[count]||0;
+  }
 
- if(service==="Slayd"){
-  const prices={
-   "10":5000,
-   "15":10000,
-   "20":15000,
-   "30":20000
-  };
-  price=prices[count]||0;
- }
+  document.getElementById("priceText").textContent="Narxi: "+money(price);
+  return price;
+}
 
- document.getElementById("priceText").textContent=
-  "Narxi: "+price.toLocaleString("uz-UZ")+" so‘m";
-
- return price;
+function showError(error){
+  if(!navigator.onLine)return "Internet aloqasi yo‘q. Internetni tekshiring.";
+  if(error instanceof TypeError)return "Server bilan aloqa o‘rnatilmadi. Sahifani yangilang.";
+  return error.message||"Noma’lum xatolik yuz berdi.";
 }
 
 /* O‘QUVCHI KIRISHI */
 async function enterStudent(){
- const first=document.getElementById("firstName").value.trim();
- const last=document.getElementById("lastName").value.trim();
- const msg=document.getElementById("studentLoginMessage");
+  const first=document.getElementById("firstName").value.trim();
+  const last=document.getElementById("lastName").value.trim();
+  const msg=document.getElementById("studentLoginMessage");
+  const btn=document.getElementById("studentLoginBtn");
 
- if(!first||!last){
-  msg.textContent="Ism va familiyangizni kiriting.";
-  return;
- }
-
- msg.textContent="Kirilmoqda...";
-
- try{
-  const {data:sessionData,error:sessionError}=
-   await db.auth.getSession();
-
-  if(sessionError) throw sessionError;
-
-  let user;
-
-  if(sessionData.session &&
-     sessionData.session.user.is_anonymous){
-   user=sessionData.session.user;
-  }else{
-   if(sessionData.session){
-    await db.auth.signOut();
-   }
-
-   const {data,error}=await db.auth.signInAnonymously();
-   if(error) throw error;
-   user=data.user;
+  if(!first||!last){
+    msg.textContent="Ism va familiyangizni kiriting.";
+    return;
   }
 
-  currentUser=user;
-  studentFirst=first;
-  studentLast=last;
+  btn.disabled=true;
+  msg.textContent="Kirilmoqda...";
 
-  const {data:profile,error:readError}=await db
-   .from("profiles")
-   .select("id")
-   .eq("id",user.id)
-   .maybeSingle();
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError)throw sessionError;
 
-  if(readError) throw readError;
+    let user;
 
-  if(!profile){
-   const {error}=await db.from("profiles").insert({
-    id:user.id,
-    first_name:first,
-    last_name:last,
-    role:"student"
-   });
+    if(sessionData.session&&sessionData.session.user.is_anonymous){
+      user=sessionData.session.user;
+    }else{
+      if(sessionData.session)await db.auth.signOut();
+      const {data,error}=await db.auth.signInAnonymously();
+      if(error)throw error;
+      user=data.user;
+    }
 
-   if(error) throw error;
+    currentUser=user;
+    studentFirst=first;
+    studentLast=last;
+
+    const {data:profile,error:readError}=await db.from("profiles")
+      .select("id").eq("id",user.id).maybeSingle();
+
+    if(readError)throw readError;
+
+    if(!profile){
+      const {error}=await db.from("profiles").insert({
+        id:user.id,
+        first_name:first,
+        last_name:last,
+        role:"student"
+      });
+      if(error)throw error;
+    }
+
+    document.getElementById("studentFullName").textContent=first+" "+last;
+    showPage("studentPanel");
+    studentTab("newOrder");
+
+  }catch(error){
+    msg.textContent="Kirish xatosi: "+showError(error);
+  }finally{
+    btn.disabled=false;
   }
-
-  document.getElementById("studentFullName").textContent=
-   first+" "+last;
-
-  showPage("studentPanel");
-  studentTab("newOrder");
-
- }catch(error){
-  msg.textContent="Xatolik: "+error.message;
- }
 }
 
-/* O‘QUVCHI BUYURTMASI */
-async function sendOrder(){
- const button=document.getElementById("sendButton");
- const msg=document.getElementById("studentMessage");
+/* FAYL YUKLASH */
+async function uploadOrderFile(order,file,type){
+  if(!file)return;
+  if(file.size>20*1024*1024)throw new Error("Fayl 20 MB dan oshmasin.");
 
- const service=document.getElementById("service").value;
- const topic=document.getElementById("topic").value.trim();
- const description=document.getElementById("description").value.trim();
- const format=document.getElementById("format").value;
- const file=document.getElementById("orderFile").files[0];
- const slideCount=document.getElementById("slideCount").value;
+  const safeName=file.name.replace(/[^\w.\-]/g,"_");
+  const path=currentUser.id+"/"+order.id+"/"+type+"_"+Date.now()+"_"+safeName;
 
- if(!currentUser){
-  msg.textContent="Avval kabinetga kiring.";
-  return;
- }
+  const {error:uploadError}=await db.storage.from("shukrona").upload(path,file);
+  if(uploadError)throw uploadError;
 
- if(!service||!topic||!format){
-  msg.textContent="Xizmat, mavzu va formatni to‘ldiring.";
-  return;
- }
-
- if(service==="Slayd"&&!slideCount){
-  msg.textContent="Slayd sonini tanlang.";
-  return;
- }
-
- if(file&&file.size>20*1024*1024){
-  msg.textContent="Fayl hajmi 20 MB dan oshmasin.";
-  return;
- }
-
- button.disabled=true;
- msg.textContent="Buyurtma yuborilmoqda...";
-
- try{
-  const price=calculatePrice();
-
-  const fullTopic=service==="Slayd"
-   ?topic+" ("+slideCount+" ta slayd)"
-   :topic;
-
-  const {data:order,error:orderError}=await db
-   .from("orders")
-   .insert({
-    student_id:currentUser.id,
-    service:service,
-    topic:fullTopic,
-    description:description,
-    final_format:format,
-    status:"new",
-    price:price
-   })
-   .select()
-   .single();
-
-  if(orderError) throw orderError;
-
-  if(file){
-   const safeName=file.name.replace(/[^\w.\-]/g,"_");
-   const path=currentUser.id+"/"+order.id+"/"+
-    Date.now()+"_"+safeName;
-
-   const {error:uploadError}=await db.storage
-    .from("shukrona")
-    .upload(path,file);
-
-   if(uploadError) throw uploadError;
-
-   const {error:fileError}=await db.from("order_files").insert({
+  const {error:fileError}=await db.from("order_files").insert({
     order_id:order.id,
     file_name:file.name,
     storage_path:path,
-    file_type:file.type
-   });
+    file_type:type
+  });
 
-   if(fileError) throw fileError;
-  }
-
-  msg.textContent="Buyurtmangiz muvaffaqiyatli yuborildi! 💜";
-
-  document.getElementById("service").value="";
-  document.getElementById("slideCount").value="";
-  document.getElementById("topic").value="";
-  document.getElementById("description").value="";
-  document.getElementById("format").value="";
-  document.getElementById("orderFile").value="";
-
-  serviceChanged();
-
- }catch(error){
-  msg.textContent="Xatolik: "+error.message;
- }finally{
-  button.disabled=false;
- }
+  if(fileError)throw fileError;
 }
 
-/* O‘QUVCHI BUYURTMALARI */
+/* BUYURTMA YUBORISH */
+async function sendOrder(){
+  const btn=document.getElementById("sendButton");
+  const msg=document.getElementById("studentMessage");
+  const service=document.getElementById("service").value;
+  let topic=document.getElementById("topic").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const format=document.getElementById("format").value;
+  const file=document.getElementById("sourceFile").files[0];
+  const slideCount=document.getElementById("slideCount").value;
+
+  if(!currentUser){msg.textContent="Avval kabinetga kiring.";return;}
+  if(!service||!topic||!format){
+    msg.textContent="Xizmat, mavzu va formatni to‘ldiring.";
+    return;
+  }
+  if(service==="Slayd"&&!slideCount){
+    msg.textContent="Slayd sonini tanlang.";
+    return;
+  }
+  if(service==="Boshqa xizmat"){
+    msg.textContent="Boshqa xizmat narxi administrator tomonidan belgilanadi.";
+  }
+  if(file&&file.size>20*1024*1024){
+    msg.textContent="Fayl 20 MB dan oshmasin.";
+    return;
+  }
+
+  btn.disabled=true;
+  msg.textContent="Buyurtma yuborilmoqda...";
+
+  try{
+    const price=calculatePrice();
+    if(service==="Slayd")topic+=" ("+slideCount+" ta slayd)";
+
+    const {data:order,error}=await db.from("orders").insert({
+      student_id:currentUser.id,
+      service:service,
+      topic:topic,
+      description:description,
+      final_format:format,
+      status:"waiting_payment",
+      price:price
+    }).select().single();
+
+    if(error)throw error;
+    if(file)await uploadOrderFile(order,file,"source");
+
+    msg.textContent="Buyurtma yuborildi! Endi to‘lovni amalga oshiring. 💜";
+
+    document.getElementById("service").value="";
+    document.getElementById("slideCount").value="";
+    document.getElementById("topic").value="";
+    document.getElementById("description").value="";
+    document.getElementById("format").value="";
+    document.getElementById("sourceFile").value="";
+    serviceChanged();
+
+    studentTab("myOrdersSection");
+
+  }catch(error){
+    msg.textContent="Buyurtma xatosi: "+showError(error);
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+/* KARTA MA’LUMOTLARINI O‘QISH */
+async function getCardSettings(){
+  const {data,error}=await db.from("app_settings")
+    .select("card_number,card_holder")
+    .order("id",{ascending:true})
+    .limit(1)
+    .maybeSingle();
+
+  if(error)throw error;
+  return data;
+}
+
+/* KARTA MA’LUMOTLARINI SAQLASH */
+async function saveCardSettings(){
+  const msg=document.getElementById("cardSettingsMessage");
+  const cardNumber=document.getElementById("adminCardNumber").value.replace(/\s/g,"");
+  const cardHolder=document.getElementById("adminCardName").value.trim();
+
+  if(!/^\d{16}$/.test(cardNumber)){
+    msg.textContent="Karta raqami 16 ta raqamdan iborat bo‘lishi kerak.";
+    return;
+  }
+  if(!cardHolder){
+    msg.textContent="Karta egasining ism-familiyasini kiriting.";
+    return;
+  }
+
+  msg.textContent="Saqlanmoqda...";
+
+  try{
+    const {data:existing,error:readError}=await db.from("app_settings")
+      .select("id")
+      .order("id",{ascending:true})
+      .limit(1)
+      .maybeSingle();
+
+    if(readError)throw readError;
+
+    let result;
+
+    if(existing){
+      result=await db.from("app_settings")
+        .update({
+          card_number:cardNumber,
+          card_holder:cardHolder,
+          updated_at:new Date().toISOString()
+        })
+        .eq("id",existing.id);
+    }else{
+      result=await db.from("app_settings")
+        .insert({card_number:cardNumber,card_holder:cardHolder});
+    }
+
+    if(result.error)throw result.error;
+    msg.textContent="Karta ma’lumotlari muvaffaqiyatli saqlandi! 💜";
+
+  }catch(error){
+    console.error(error);
+    msg.textContent="Saqlashda xatolik: "+showError(error);
+  }
+}
+
+/* BUYURTMALAR RO‘YXATI */
 async function loadMyOrders(){
- const area=document.getElementById("myOrders");
- area.textContent="Yuklanmoqda...";
+  const area=document.getElementById("myOrders");
+  area.textContent="Yuklanmoqda...";
 
- if(!currentUser){
-  area.textContent="Avval kabinetga kiring.";
-  return;
- }
-
- const {data,error}=await db.from("orders")
-  .select("*")
-  .eq("student_id",currentUser.id)
-  .order("created_at",{ascending:false});
-
- if(error){
-  area.textContent="Xatolik: "+error.message;
-  return;
- }
-
- area.innerHTML="";
-
- if(!data.length){
-  area.textContent="Hozircha buyurtmalar yo‘q.";
-  return;
- }
-
- for(const order of data){
-  const div=document.createElement("div");
-  div.className="order";
-
-  const title=document.createElement("b");
-  title.textContent=order.service+" — "+order.topic;
-
-  const status=document.createElement("p");
-  const statusBadge=document.createElement("span");
-  statusBadge.className="status";
-  statusBadge.textContent="Holati: "+order.status;
-  status.appendChild(statusBadge);
-
-  const price=document.createElement("p");
-  price.textContent="Narxi: "+
-   Number(order.price).toLocaleString("uz-UZ")+" so‘m";
-
-  div.append(title,status,price);
-
-  const {data:files,error:fileError}=await db
-   .from("order_files")
-   .select("*")
-   .eq("order_id",order.id);
-
-  if(fileError){
-   const errorText=document.createElement("p");
-   errorText.textContent="Fayllarni yuklashda xatolik.";
-   div.appendChild(errorText);
-  }else if(files&&files.length){
-   files.forEach(file=>{
-    const btn=document.createElement("button");
-    btn.textContent="Yuklab olish: "+file.file_name;
-    btn.onclick=()=>downloadFile(file.storage_path);
-    div.appendChild(btn);
-   });
+  if(!currentUser){
+    area.textContent="Avval kabinetga kiring.";
+    return;
   }
 
-  area.appendChild(div);
- }
+  try{
+    const {data,error}=await db.from("orders").select("*")
+      .eq("student_id",currentUser.id)
+      .order("created_at",{ascending:false});
+
+    if(error)throw error;
+
+    area.innerHTML="";
+
+    if(!data.length){
+      area.textContent="Hozircha buyurtmalar yo‘q.";
+      return;
+    }
+
+    let cardSettings=null;
+    if(data.some(order=>order.status==="waiting_payment")){
+      cardSettings=await getCardSettings();
+    }
+
+    for(const order of data){
+      const div=document.createElement("div");
+      div.className="order";
+
+      const title=document.createElement("h3");
+      title.textContent=order.service+" — "+order.topic;
+
+      const status=document.createElement("p");
+      status.innerHTML='<span class="status"></span>';
+      status.firstChild.textContent="Holati: "+statusName(order.status);
+
+      const price=document.createElement("p");
+      price.textContent="Narxi: "+money(order.price);
+      div.append(title,status,price);
+
+      if(order.status==="waiting_payment"){
+        const payment=document.createElement("div");
+        payment.className="payment";
+
+        const heading=document.createElement("b");
+        heading.textContent="To‘lov kutilmoqda";
+        payment.appendChild(heading);
+
+        if(cardSettings&&cardSettings.card_number){
+          const card=document.createElement("p");
+          card.className="cardnumber";
+          card.textContent=cardSettings.card_number.replace(/(\d{4})(?=\d)/g,"$1 ");
+
+          const holder=document.createElement("p");
+          holder.textContent="Karta egasi: "+cardSettings.card_holder;
+
+          const amount=document.createElement("p");
+          amount.textContent="To‘lov summasi: "+money(order.price);
+          payment.append(card,holder,amount);
+        }else{
+          const info=document.createElement("p");
+          info.textContent="Karta ma’lumotlari hali administrator tomonidan kiritilmagan.";
+          payment.appendChild(info);
+        }
+
+        const receiptLabel=document.createElement("label");
+        receiptLabel.textContent="To‘lov chekini yuborish";
+
+        const receipt=document.createElement("input");
+        receipt.type="file";
+        receipt.accept="image/*";
+
+        const send=document.createElement("button");
+        send.textContent="Chekni yuborish";
+        send.onclick=()=>uploadReceipt(order,receipt,send);
+
+        payment.append(receiptLabel,receipt,send);
+        div.appendChild(payment);
+      }
+
+      const {data:files,error:fileError}=await db.from("order_files")
+        .select("*").eq("order_id",order.id);
+
+      if(fileError)throw fileError;
+
+      if(files){
+        files.forEach(file=>{
+          const p=document.createElement("p");
+          p.textContent=
+            (file.file_type==="payment_receipt"?"To‘lov cheki: ":
+            file.file_type==="completed"?"Tayyor fayl: ":"Fayl: ")
+            +file.file_name;
+
+          const b=document.createElement("button");
+          b.textContent="Ochish / yuklab olish";
+          b.onclick=()=>downloadFile(file.storage_path);
+          div.append(p,b);
+        });
+      }
+
+      area.appendChild(div);
+    }
+  }catch(error){
+    area.textContent="Xatolik: "+showError(error);
+  }
 }
 
-/* FAYLNI OCHISH/YUKLAB OLISH */
+function statusName(s){
+  const names={
+    new:"Yangi",
+    waiting_payment:"To‘lov kutilmoqda",
+    paid:"To‘lov tasdiqlangan",
+    processing:"Jarayonda",
+    completed:"Bajarildi",
+    cancelled:"Bekor qilingan"
+  };
+  return names[s]||s;
+}
+
+/* TO‘LOV CHEKINI YUBORISH */
+async function uploadReceipt(order,input,button){
+  const file=input.files[0];
+
+  if(!file){alert("Chek rasmini tanlang.");return;}
+  if(!file.type.startsWith("image/")){
+    alert("Chek rasmi bo‘lishi kerak.");
+    return;
+  }
+
+  button.disabled=true;
+
+  try{
+    await uploadOrderFile(order,file,"payment_receipt");
+    alert("To‘lov cheki yuborildi. Administrator tekshiradi.");
+    loadMyOrders();
+  }catch(error){
+    alert("Chek yuborilmadi: "+showError(error));
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* FAYLNI YUKLAB OLISH */
 async function downloadFile(path){
- const {data,error}=await db.storage
-  .from("shukrona")
-  .createSignedUrl(path,60);
-
- if(error){
-  alert("Faylni ochishda xatolik: "+error.message);
-  return;
- }
-
- window.open(data.signedUrl,"_blank");
+  try{
+    const {data,error}=await db.storage.from("shukrona").createSignedUrl(path,60);
+    if(error)throw error;
+    window.open(data.signedUrl,"_blank");
+  }catch(error){
+    alert("Fayl ochilmadi: "+showError(error));
+  }
 }
 
 /* ADMIN KIRISHI */
 async function enterAdmin(){
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const msg=document.getElementById("adminMessage");
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const msg=document.getElementById("adminMessage");
 
- if(!email||!password){
-  msg.textContent="Email va parolni kiriting.";
-  return;
- }
-
- msg.textContent="Tekshirilmoqda...";
-
- try{
-  const {data,error}=await db.auth.signInWithPassword({
-   email:email,
-   password:password
-  });
-
-  if(error) throw error;
-
-  currentUser=data.user;
-
-  const {data:profile,error:profileError}=await db
-   .from("profiles")
-   .select("role")
-   .eq("id",currentUser.id)
-   .single();
-
-  if(profileError) throw profileError;
-
-  if(profile.role!=="admin"){
-   await db.auth.signOut();
-   currentUser=null;
-   throw new Error("Bu hisob administrator emas.");
+  if(!email||!password){
+    msg.textContent="Email va parolni kiriting.";
+    return;
   }
 
-  showPage("adminPanel");
-  loadAllOrders();
+  msg.textContent="Tekshirilmoqda...";
 
- }catch(error){
-  msg.textContent="Xatolik: "+error.message;
- }
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error)throw error;
+
+    currentUser=data.user;
+
+    const {data:profile,error:profileError}=await db.from("profiles")
+      .select("role").eq("id",currentUser.id).single();
+
+    if(profileError)throw profileError;
+
+    if(profile.role!=="admin"){
+      await db.auth.signOut();
+      currentUser=null;
+      throw new Error("Bu hisob administrator emas.");
+    }
+
+    showPage("adminPanel");
+    loadAllOrders();
+
+    try{
+      const settings=await getCardSettings();
+      if(settings){
+        document.getElementById("adminCardNumber").value=settings.card_number||"";
+        document.getElementById("adminCardName").value=settings.card_holder||"";
+      }
+    }catch(error){
+      document.getElementById("cardSettingsMessage").textContent=
+        "Karta sozlamalarini yuklashda xatolik: "+showError(error);
+    }
+
+  }catch(error){
+    msg.textContent="Kirish xatosi: "+showError(error);
+  }
 }
 
 /* ADMIN BUYURTMALARI */
 async function loadAllOrders(){
- const area=document.getElementById("allOrders");
- area.textContent="Buyurtmalar yuklanmoqda...";
+  const area=document.getElementById("allOrders");
+  area.textContent="Buyurtmalar yuklanmoqda...";
 
- const {data,error}=await db.from("orders")
-  .select("*")
-  .order("created_at",{ascending:false});
+  try{
+    const {data,error}=await db.from("orders").select("*")
+      .order("created_at",{ascending:false});
 
- if(error){
-  area.textContent="Xatolik: "+error.message;
-  return;
- }
+    if(error)throw error;
 
- area.innerHTML="";
+    area.innerHTML="";
 
- if(!data.length){
-  area.textContent="Buyurtmalar hali yo‘q.";
-  return;
- }
+    if(!data.length){
+      area.textContent="Buyurtmalar hali yo‘q.";
+      return;
+    }
 
- for(const order of data){
-  const div=document.createElement("div");
-  div.className="order";
+    for(const order of data){
+      const div=document.createElement("div");
+      div.className="order";
 
-  const title=document.createElement("h3");
-  title.textContent=order.service+" — "+order.topic;
+      const title=document.createElement("h3");
+      title.textContent=order.service+" — "+order.topic;
 
-  const description=document.createElement("p");
-  description.textContent="Izoh: "+(order.description||"Yo‘q");
+      const desc=document.createElement("p");
+      desc.textContent="Izoh: "+(order.description||"Yo‘q");
 
-  const priceText=document.createElement("p");
-  priceText.textContent="Narxi: "+
-   Number(order.price).toLocaleString("uz-UZ")+" so‘m";
+      const status=document.createElement("p");
+      status.textContent="Holati: "+statusName(order.status);
 
-  const statusText=document.createElement("p");
-  statusText.textContent="Holati: "+order.status;
+      const price=document.createElement("input");
+      price.type="number";
+      price.min="0";
+      price.value=order.price||0;
+      price.setAttribute("aria-label","Buyurtma narxi");
 
-  const select=document.createElement("select");
+      const select=document.createElement("select");
+      const states=[
+        ["waiting_payment","To‘lov kutilmoqda"],
+        ["paid","To‘lov tasdiqlangan"],
+        ["processing","Jarayonda"],
+        ["completed","Bajarildi"],
+        ["cancelled","Bekor qilindi"]
+      ];
 
-  [
-   ["new","Yangi"],
-   ["processing","Jarayonda"],
-   ["waiting_payment","To‘lov kutilmoqda"],
-   ["paid","To‘langan"],
-   ["completed","Tayyor"],
-   ["cancelled","Bekor qilingan"]
-  ].forEach(([value,label])=>{
-   const option=document.createElement("option");
-   option.value=value;
-   option.textContent=label;
-   if(order.status===value) option.selected=true;
-   select.appendChild(option);
-  });
+      states.forEach(([v,l])=>{
+        const o=document.createElement("option");
+        o.value=v;
+        o.textContent=l;
+        if(order.status===v)o.selected=true;
+        select.appendChild(o);
+      });
 
-  const priceInput=document.createElement("input");
-  priceInput.type="number";
-  priceInput.min="0";
-  priceInput.value=order.price||0;
-  priceInput.placeholder="Narx";
+      const save=document.createElement("button");
+      save.textContent="Holat va narxni saqlash";
+      save.onclick=()=>updateOrder(order,select.value,price.value,save);
 
-  const save=document.createElement("button");
-  save.textContent="Holat va narxni saqlash";
-  save.onclick=()=>updateOrder(
-   order.id,select.value,priceInput.value,save
-  );
+      const filesHeading=document.createElement("h4");
+      filesHeading.textContent="Biriktirilgan fayllar";
 
-  const heading=document.createElement("h4");
-  heading.textContent="O‘quvchiga tayyor fayl yuborish";
+      div.append(title,desc,status,price,select,save,filesHeading);
 
-  const fileInput=document.createElement("input");
-  fileInput.type="file";
-  fileInput.accept="image/*,.pdf,.doc,.docx";
+      const {data:files,error:fileError}=await db.from("order_files")
+        .select("*").eq("order_id",order.id);
 
-  const upload=document.createElement("button");
-  upload.textContent="Fayl yoki rasmni yuborish";
-  upload.onclick=()=>uploadCompletedFile(order,fileInput,upload);
+      if(fileError)throw fileError;
 
-  div.append(
-   title,
-   description,
-   priceText,
-   statusText,
-   select,
-   priceInput,
-   save,
-   heading,
-   fileInput,
-   upload
-  );
+      if(files){
+        files.forEach(file=>{
+          const p=document.createElement("p");
+          p.textContent=
+            (file.file_type==="payment_receipt"?"TO‘LOV CHEKI — ":
+            file.file_type==="completed"?"TAYYOR FAYL — ":"ODDIY FAYL — ")
+            +file.file_name;
 
-  const {data:files,error:fileError}=await db
-   .from("order_files")
-   .select("*")
-   .eq("order_id",order.id);
+          const b=document.createElement("button");
+          b.textContent="Ochish";
+          b.onclick=()=>downloadFile(file.storage_path);
+          div.append(p,b);
+        });
+      }
 
-  if(fileError){
-   const p=document.createElement("p");
-   p.textContent="Biriktirilgan fayllarni yuklashda xatolik.";
-   div.appendChild(p);
-  }else if(files&&files.length){
-   const fileHeading=document.createElement("p");
-   fileHeading.textContent="Biriktirilgan fayllar:";
-   div.appendChild(fileHeading);
+      const uploadTitle=document.createElement("h4");
+      uploadTitle.textContent="O‘quvchiga tayyor fayl yoki rasm yuborish";
 
-   files.forEach(file=>{
-    const btn=document.createElement("button");
-    btn.textContent="Ochish: "+file.file_name;
-    btn.onclick=()=>downloadFile(file.storage_path);
-    div.appendChild(btn);
-   });
+      const input=document.createElement("input");
+      input.type="file";
+      input.accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip";
+
+      const upload=document.createElement("button");
+      upload.textContent="Tayyor faylni yuborish";
+      upload.onclick=()=>uploadCompletedFile(order,input,upload);
+
+      div.append(uploadTitle,input,upload);
+      area.appendChild(div);
+    }
+  }catch(error){
+    area.textContent="Xatolik: "+showError(error);
   }
-
-  area.appendChild(div);
- }
-}
-
-/* ADMIN TAYYOR FAYL YUBORISHI */
-async function uploadCompletedFile(order,fileInput,button){
- const file=fileInput.files[0];
-
- if(!file){
-  alert("Avval rasm yoki fayl tanlang.");
-  return;
- }
-
- const allowed=
-  file.type.startsWith("image/")||
-  file.type==="application/pdf"||
-  file.type.includes("word")||
-  file.type.includes("officedocument")||
-  file.name.toLowerCase().endsWith(".doc")||
-  file.name.toLowerCase().endsWith(".docx");
-
- if(!allowed){
-  alert("Faqat rasm, PDF yoki Word fayl yuboring.");
-  return;
- }
-
- if(file.size>20*1024*1024){
-  alert("Fayl 20 MB dan oshmasin.");
-  return;
- }
-
- button.disabled=true;
-
- try{
-  const safeName=file.name.replace(/[^\w.\-]/g,"_");
-
-  const path=order.student_id+"/"+order.id+
-   "/tayyor_"+Date.now()+"_"+safeName;
-
-  const {error:uploadError}=await db.storage
-   .from("shukrona")
-   .upload(path,file);
-
-  if(uploadError) throw uploadError;
-
-  const {error:fileError}=await db.from("order_files").insert({
-   order_id:order.id,
-   file_name:"Tayyor: "+file.name,
-   storage_path:path,
-   file_type:"completed"
-  });
-
-  if(fileError) throw fileError;
-
-  const {error:statusError}=await db.from("orders")
-   .update({status:"completed"})
-   .eq("id",order.id);
-
-  if(statusError) throw statusError;
-
-  alert("Tayyor fayl o‘quvchiga yuborildi! 💜");
-  loadAllOrders();
-
- }catch(error){
-  alert("Xatolik: "+error.message);
- }finally{
-  button.disabled=false;
- }
 }
 
 /* BUYURTMA HOLATINI O‘ZGARTIRISH */
-async function updateOrder(id,status,price,button){
- button.disabled=true;
+async function updateOrder(order,status,price,button){
+  if(status==="processing"&&order.status!=="paid"&&order.status!=="processing"){
+    alert("Avval to‘lovni tasdiqlang.");
+    return;
+  }
 
- try{
-  const {error}=await db.from("orders")
-   .update({
-    status:status,
-    price:Number(price)||0
-   })
-   .eq("id",id);
+  if(status==="completed"&&order.status!=="processing"&&order.status!=="completed"){
+    alert("Avval buyurtmani Jarayonda holatiga o‘tkazing.");
+    return;
+  }
 
-  if(error) throw error;
+  button.disabled=true;
 
-  alert("Buyurtma saqlandi!");
-  loadAllOrders();
+  try{
+    const {error}=await db.from("orders").update({
+      status:status,
+      price:Number(price)||0
+    }).eq("id",order.id);
 
- }catch(error){
-  alert("Xatolik: "+error.message);
- }finally{
-  button.disabled=false;
- }
+    if(error)throw error;
+
+    alert("Buyurtma yangilandi.");
+    loadAllOrders();
+  }catch(error){
+    alert("Xatolik: "+showError(error));
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* ADMIN TAYYOR FAYL YUBORISHI */
+async function uploadCompletedFile(order,input,button){
+  const file=input.files[0];
+
+  if(!file){alert("Fayl yoki rasm tanlang.");return;}
+  if(order.status!=="paid"&&order.status!=="processing"){
+    alert("Tayyor fayl yuborishdan oldin to‘lovni tasdiqlang.");
+    return;
+  }
+  if(file.size>20*1024*1024){
+    alert("Fayl 20 MB dan oshmasin.");
+    return;
+  }
+
+  button.disabled=true;
+
+  try{
+    const safeName=file.name.replace(/[^\w.\-]/g,"_");
+    const path=order.student_id+"/"+order.id+"/completed_"+Date.now()+"_"+safeName;
+
+    const {error:upError}=await db.storage.from("shukrona").upload(path,file);
+    if(upError)throw upError;
+
+    const {error:fileError}=await db.from("order_files").insert({
+      order_id:order.id,
+      file_name:file.name,
+      storage_path:path,
+      file_type:"completed"
+    });
+
+    if(fileError)throw fileError;
+
+    const {error:statusError}=await db.from("orders")
+      .update({status:"completed"}).eq("id",order.id);
+
+    if(statusError)throw statusError;
+
+    alert("Tayyor fayl yuborildi!");
+    loadAllOrders();
+
+  }catch(error){
+    alert("Xatolik: "+showError(error));
+  }finally{
+    button.disabled=false;
+  }
 }
 
 /* CHIQISH */
 async function logout(){
- await db.auth.signOut();
- currentUser=null;
- studentFirst="";
- studentLast="";
- showPage("start");
+  await db.auth.signOut();
+  currentUser=null;
+  studentFirst="";
+  studentLast="";
+  showPage("start");
 }
 </script>
-
 </body>
 </html>
