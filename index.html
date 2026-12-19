@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -56,8 +57,8 @@ button{width:100%;margin:5px 0}
 <section class="card" id="start">
 <h2>Xush kelibsiz!</h2>
 <p>Shukrona App platformasiga xush kelibsiz.</p>
-<button onclick="showPage('studentLogin')">O‘quvchi</button>
-<button onclick="showPage('adminLogin')">Administrator</button>
+<button type="button" onclick="showPage('studentLogin')">O‘quvchi</button>
+<button type="button" onclick="showPage('adminLogin')">Administrator</button>
 </section>
 
 <section class="card hidden" id="studentLogin">
@@ -66,8 +67,8 @@ button{width:100%;margin:5px 0}
 <input id="firstName" placeholder="Ismingiz">
 <label>Familiyangiz</label>
 <input id="lastName" placeholder="Familiyangiz">
-<button onclick="enterStudent()" id="studentLoginBtn">Kirish</button>
-<button class="secondary" onclick="showPage('start')">Orqaga</button>
+<button type="button" onclick="enterStudent()" id="studentLoginBtn">Kirish</button>
+<button type="button" class="secondary" onclick="showPage('start')">Orqaga</button>
 <p id="studentLoginMessage" class="message"></p>
 </section>
 
@@ -75,13 +76,13 @@ button{width:100%;margin:5px 0}
 <div class="card">
 <h2>O‘quvchi kabineti 💜</h2>
 <p id="studentFullName"></p>
-<button class="secondary" onclick="logout()">Chiqish</button>
+<button type="button" class="secondary" onclick="logout()">Chiqish</button>
 </div>
 
 <div class="card">
 <div class="nav">
-<button onclick="studentTab('newOrder')">Buyurtma berish</button>
-<button onclick="studentTab('myOrdersSection')">Buyurtmalarim</button>
+<button type="button" onclick="studentTab('newOrder')">Buyurtma berish</button>
+<button type="button" onclick="studentTab('myOrdersSection')">Buyurtmalarim</button>
 </div>
 
 <div id="newOrder">
@@ -133,15 +134,15 @@ button{width:100%;margin:5px 0}
 <option>PowerPoint</option>
 <option>ZIP</option>
 </select>
-<label>Topshiriqqa tegishli fayl yoki rasm</label>
+<label>Topshiriqqa tegishli fayllar yoki rasmlar</label>
 <input type="file" id="sourceFile" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip" multiple>
-<button id="sendButton" onclick="sendOrder()">Buyurtmani yuborish</button>
+<button type="button" id="sendButton" onclick="sendOrder()">Buyurtmani yuborish</button>
 <p id="studentMessage" class="message"></p>
 </div>
 
 <div id="myOrdersSection" class="hidden">
 <h2>Buyurtmalarim</h2>
-<button onclick="loadMyOrders()">Yangilash</button>
+<button type="button" onclick="loadMyOrders()">Yangilash</button>
 <div id="myOrders"></div>
 </div>
 </div>
@@ -153,25 +154,25 @@ button{width:100%;margin:5px 0}
 <input id="adminEmail" type="email" placeholder="Admin email">
 <label>Parol</label>
 <input id="adminPassword" type="password" placeholder="Parol">
-<button onclick="enterAdmin()">Kirish</button>
-<button class="secondary" onclick="showPage('start')">Orqaga</button>
+<button type="button" onclick="enterAdmin()">Kirish</button>
+<button type="button" class="secondary" onclick="showPage('start')">Orqaga</button>
 <p id="adminMessage" class="message"></p>
 </section>
 
 <section class="hidden" id="adminPanel">
 <div class="card">
 <h2>Administrator paneli 👑</h2>
-<button class="secondary" onclick="logout()">Chiqish</button>
+<button type="button" class="secondary" onclick="logout()">Chiqish</button>
 </div>
 
 <div class="card">
 <h2>To‘lov kartasi sozlamalari</h2>
-<p class="small">Karta ma’lumotlarini kiriting. Ular to‘lov kutilayotgan buyurtmada o‘quvchiga ko‘rinadi.</p>
+<p class="small">Karta ma’lumotlari to‘lov kutilayotgan buyurtmada o‘quvchiga ko‘rinadi.</p>
 <label>Karta raqami</label>
 <input id="adminCardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
 <label>Karta egasining ism-familiyasi</label>
 <input id="adminCardName" placeholder="ISM FAMILIYA">
-<button onclick="saveCardSettings()">Karta ma’lumotlarini saqlash</button>
+<button type="button" onclick="saveCardSettings()">Karta ma’lumotlarini saqlash</button>
 <p id="cardSettingsMessage" class="message"></p>
 </div>
 
@@ -191,7 +192,7 @@ button{width:100%;margin:5px 0}
 /* SUPABASE SOZLAMALARI */
 const SUPABASE_URL="https://pxlioutsmdmhnydoolsw.supabase.co";
 
-/* Bu yerga eski kodingdagi SUPABASE_KEY qiymatini o‘zgartirmasdan qo‘y. */
+/* Eski kodingdagi SUPABASE_KEY qiymatini shu yerga qo‘y */
 const SUPABASE_KEY="sb_publishable_NoQBiQSKCIf5gae5rOSDRw_fo9AidiN";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -207,3 +208,613 @@ const servicePrices={
 "Maqola":30000,
 "Taqdimot dizayni":10000
 };
+
+function money(n){
+return Number(n||0).toLocaleString("uz-UZ")+" so‘m";
+}
+
+function showPage(id){
+document.querySelectorAll(".container>section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function studentTab(id){
+document.getElementById("newOrder").classList.add("hidden");
+document.getElementById("myOrdersSection").classList.add("hidden");
+document.getElementById(id).classList.remove("hidden");
+if(id==="myOrdersSection")loadMyOrders();
+}
+
+function serviceChanged(){
+const service=document.getElementById("service").value;
+document.getElementById("slideOptions").classList.toggle("hidden",service!=="Slayd");
+document.getElementById("referatOptions").classList.toggle("hidden",service!=="Referat");
+document.getElementById("slideCount").value="";
+document.getElementById("referatCount").value="";
+calculatePrice();
+}
+
+function calculatePrice(){
+const service=document.getElementById("service").value;
+const count=document.getElementById("slideCount").value;
+const referatCount=document.getElementById("referatCount").value;
+let price=servicePrices[service]||0;
+
+if(service==="Slayd"){
+const prices={"10":10000,"15":15000,"20":20000,"30":25000};
+price=prices[count]||0;
+}
+if(service==="Referat")price=Number(referatCount)*4000;
+
+document.getElementById("priceText").textContent="Narxi: "+money(price);
+return price;
+}
+
+function showError(error){
+if(!navigator.onLine)return "Internet aloqasi yo‘q. Internetni tekshiring.";
+return error?.message||"Noma’lum xatolik yuz berdi.";
+}
+
+/* O‘QUVCHI KIRISHI */
+async function enterStudent(){
+const first=document.getElementById("firstName").value.trim();
+const last=document.getElementById("lastName").value.trim();
+const msg=document.getElementById("studentLoginMessage");
+const btn=document.getElementById("studentLoginBtn");
+
+if(!first||!last){msg.textContent="Ism va familiyangizni kiriting.";return;}
+
+btn.disabled=true;
+msg.textContent="Kirilmoqda...";
+
+try{
+const {data:sessionData,error:sessionError}=await db.auth.getSession();
+if(sessionError)throw sessionError;
+
+let user;
+if(sessionData.session&&sessionData.session.user.is_anonymous){
+user=sessionData.session.user;
+}else{
+if(sessionData.session)await db.auth.signOut();
+const {data,error}=await db.auth.signInAnonymously();
+if(error)throw error;
+user=data.user;
+}
+
+currentUser=user;
+studentFirst=first;
+studentLast=last;
+
+const {data:profile,error:readError}=await db.from("profiles")
+.select("id").eq("id",user.id).maybeSingle();
+if(readError)throw readError;
+
+if(!profile){
+const {error}=await db.from("profiles").insert({
+id:user.id,first_name:first,last_name:last,role:"student"
+});
+if(error)throw error;
+}else{
+const {error}=await db.from("profiles").update({
+first_name:first,last_name:last
+}).eq("id",user.id);
+if(error)throw error;
+}
+
+document.getElementById("studentFullName").textContent=first+" "+last;
+showPage("studentPanel");
+studentTab("newOrder");
+
+}catch(error){
+msg.textContent="Kirish xatosi: "+showError(error);
+}finally{
+btn.disabled=false;
+}
+}
+
+/* FAYL YUKLASH */
+async function uploadOrderFile(order,file,type){
+if(!file)return;
+if(file.size>20*1024*1024)throw new Error(file.name+" 20 MB dan oshmasin.");
+
+const safeName=file.name.replace(/[^\w.\-]/g,"_");
+const path=currentUser.id+"/"+order.id+"/"+type+"_"+Date.now()+"_"+safeName;
+
+const {error:uploadError}=await db.storage.from("shukrona").upload(path,file);
+if(uploadError)throw uploadError;
+
+const {error:fileError}=await db.from("order_files").insert({
+order_id:order.id,file_name:file.name,storage_path:path,file_type:type
+});
+if(fileError)throw fileError;
+}
+
+/* BUYURTMA YUBORISH */
+async function sendOrder(){
+const btn=document.getElementById("sendButton");
+const msg=document.getElementById("studentMessage");
+const service=document.getElementById("service").value;
+let topic=document.getElementById("topic").value.trim();
+const description=document.getElementById("description").value.trim();
+const format=document.getElementById("format").value;
+const files=Array.from(document.getElementById("sourceFile").files);
+const slideCount=document.getElementById("slideCount").value;
+const referatCount=document.getElementById("referatCount").value;
+
+if(!currentUser){msg.textContent="Avval kabinetga kiring.";return;}
+if(!service||!topic||!format){msg.textContent="Xizmat, mavzu va formatni to‘ldiring.";return;}
+if(service==="Slayd"&&!slideCount){msg.textContent="Slayd sonini tanlang.";return;}
+if(service==="Referat"&&!referatCount){msg.textContent="Referat listlari sonini tanlang.";return;}
+
+for(const file of files){
+if(file.size>20*1024*1024){
+msg.textContent=file.name+" 20 MB dan oshmasin.";
+return;
+}
+}
+
+btn.disabled=true;
+msg.textContent="Buyurtma yuborilmoqda...";
+
+try{
+const price=calculatePrice();
+if(service==="Slayd")topic+=" ("+slideCount+" ta slayd)";
+if(service==="Referat")topic+=" ("+referatCount+" ta list)";
+
+const {data:order,error}=await db.from("orders").insert({
+student_id:currentUser.id,
+service:service,
+topic:topic,
+description:description,
+final_format:format,
+status:"waiting_payment",
+price:price
+}).select().single();
+
+if(error)throw error;
+
+for(const file of files){
+await uploadOrderFile(order,file,"source");
+}
+
+msg.textContent="Buyurtma yuborildi! To‘lovni amalga oshirishingiz mumkin. 💜";
+
+document.getElementById("service").value="";
+document.getElementById("slideCount").value="";
+document.getElementById("referatCount").value="";
+document.getElementById("topic").value="";
+document.getElementById("description").value="";
+document.getElementById("format").value="";
+document.getElementById("sourceFile").value="";
+serviceChanged();
+
+studentTab("myOrdersSection");
+}catch(error){
+msg.textContent="Buyurtma xatosi: "+showError(error);
+}finally{
+btn.disabled=false;
+}
+}
+
+/* KARTA SOZLAMALARI */
+async function getCardSettings(){
+const {data,error}=await db.from("app_settings")
+.select("card_number,card_holder")
+.order("id",{ascending:true}).limit(1).maybeSingle();
+if(error)throw error;
+return data;
+}
+
+async function saveCardSettings(){
+const msg=document.getElementById("cardSettingsMessage");
+const cardNumber=document.getElementById("adminCardNumber").value.replace(/\s/g,"");
+const cardHolder=document.getElementById("adminCardName").value.trim();
+
+if(!/^\d{16}$/.test(cardNumber)){msg.textContent="Karta raqami 16 ta raqamdan iborat bo‘lishi kerak.";return;}
+if(!cardHolder){msg.textContent="Karta egasining ism-familiyasini kiriting.";return;}
+
+msg.textContent="Saqlanmoqda...";
+
+try{
+const {data:existing,error:readError}=await db.from("app_settings")
+.select("id").order("id",{ascending:true}).limit(1).maybeSingle();
+if(readError)throw readError;
+
+let result;
+if(existing){
+result=await db.from("app_settings").update({
+card_number:cardNumber,
+card_holder:cardHolder,
+updated_at:new Date().toISOString()
+}).eq("id",existing.id);
+}else{
+result=await db.from("app_settings").insert({
+card_number:cardNumber,card_holder:cardHolder
+});
+}
+
+if(result.error)throw result.error;
+msg.textContent="Karta ma’lumotlari saqlandi! 💜";
+}catch(error){
+msg.textContent="Saqlashda xatolik: "+showError(error);
+}
+}
+
+/* HOLAT NOMLARI */
+function statusName(s){
+const names={
+new:"Yangi",
+waiting_payment:"To‘lov kutilmoqda",
+paid:"To‘lov tasdiqlandi",
+processing:"Jarayonda",
+completed:"Bajarildi",
+cancelled:"Bekor qilingan"
+};
+return names[s]||s;
+}
+
+/* O‘QUVCHI BUYURTMALARI */
+async function loadMyOrders(){
+const area=document.getElementById("myOrders");
+area.textContent="Yuklanmoqda...";
+if(!currentUser){area.textContent="Avval kabinetga kiring.";return;}
+
+try{
+const {data,error}=await db.from("orders").select("*")
+.eq("student_id",currentUser.id).order("created_at",{ascending:false});
+if(error)throw error;
+
+area.innerHTML="";
+if(!data.length){area.textContent="Hozircha buyurtmalar yo‘q.";return;}
+
+let cardSettings=null;
+if(data.some(o=>o.status==="waiting_payment"))cardSettings=await getCardSettings();
+
+for(const order of data){
+const div=document.createElement("div");
+div.className="order";
+
+const title=document.createElement("h3");
+title.textContent=order.service+" — "+order.topic;
+
+const status=document.createElement("p");
+status.textContent="Holati: "+statusName(order.status);
+
+const price=document.createElement("p");
+price.textContent="Narxi: "+money(order.price);
+div.append(title,status,price);
+
+if(order.status==="waiting_payment"){
+const payment=document.createElement("div");
+payment.className="payment";
+
+const heading=document.createElement("b");
+heading.textContent="To‘lov kutilmoqda";
+payment.appendChild(heading);
+
+if(cardSettings?.card_number){
+const card=document.createElement("p");
+card.className="cardnumber";
+card.textContent=cardSettings.card_number.replace(/(\d{4})(?=\d)/g,"$1 ");
+const holder=document.createElement("p");
+holder.textContent="Karta egasi: "+cardSettings.card_holder;
+const amount=document.createElement("p");
+amount.textContent="To‘lov summasi: "+money(order.price);
+payment.append(card,holder,amount);
+}else{
+const info=document.createElement("p");
+info.textContent="Karta ma’lumotlari hali kiritilmagan.";
+payment.appendChild(info);
+}
+
+const receiptLabel=document.createElement("label");
+receiptLabel.textContent="To‘lov cheklarini yuborish";
+const receipt=document.createElement("input");
+receipt.type="file";
+receipt.accept="image/*";
+receipt.multiple=true;
+
+const send=document.createElement("button");
+send.type="button";
+send.textContent="Cheklarni yuborish";
+send.onclick=()=>uploadReceipt(order,receipt,send);
+payment.append(receiptLabel,receipt,send);
+div.appendChild(payment);
+}
+
+const {data:files,error:fileError}=await db.from("order_files")
+.select("*").eq("order_id",order.id);
+if(fileError)throw fileError;
+
+for(const file of files||[]){
+const p=document.createElement("p");
+p.textContent=(file.file_type==="payment_receipt"?"To‘lov cheki: ":file.file_type==="completed"?"Tayyor fayl: ":"Fayl: ")+file.file_name;
+const b=document.createElement("button");
+b.type="button";
+b.textContent="Ochish / yuklab olish";
+b.onclick=()=>downloadFile(file.storage_path);
+div.append(p,b);
+}
+area.appendChild(div);
+}
+}catch(error){
+area.textContent="Xatolik: "+showError(error);
+}
+}
+
+/* TO‘LOV CHEKLARINI YUBORISH */
+async function uploadReceipt(order,input,button){
+const files=Array.from(input.files);
+if(!files.length){alert("Chek rasmlarini tanlang.");return;}
+if(files.some(f=>!f.type.startsWith("image/"))){alert("Faqat chek rasmlarini tanlang.");return;}
+
+button.disabled=true;
+try{
+for(const file of files){
+await uploadOrderFile(order,file,"payment_receipt");
+}
+alert("To‘lov cheklari yuborildi. Administrator tekshiradi.");
+await loadMyOrders();
+}catch(error){
+alert("Chek yuborilmadi: "+showError(error));
+}finally{
+button.disabled=false;
+}
+}
+
+/* FAYLNI YUKLAB OLISH */
+async function downloadFile(path){
+try{
+const {data,error}=await db.storage.from("shukrona").createSignedUrl(path,60);
+if(error)throw error;
+window.open(data.signedUrl,"_blank");
+}catch(error){
+alert("Fayl ochilmadi: "+showError(error));
+}
+}
+
+/* ADMIN KIRISHI */
+async function enterAdmin(){
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+const msg=document.getElementById("adminMessage");
+if(!email||!password){msg.textContent="Email va parolni kiriting.";return;}
+msg.textContent="Tekshirilmoqda...";
+
+try{
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error)throw error;
+currentUser=data.user;
+
+const {data:profile,error:profileError}=await db.from("profiles")
+.select("role").eq("id",currentUser.id).single();
+if(profileError)throw profileError;
+
+if(profile.role!=="admin"){
+await db.auth.signOut();
+currentUser=null;
+throw new Error("Bu hisob administrator emas.");
+}
+
+showPage("adminPanel");
+await loadAllOrders("active");
+
+try{
+const settings=await getCardSettings();
+if(settings){
+document.getElementById("adminCardNumber").value=settings.card_number||"";
+document.getElementById("adminCardName").value=settings.card_holder||"";
+}
+}catch(error){
+document.getElementById("cardSettingsMessage").textContent="Karta sozlamalari: "+showError(error);
+}
+}catch(error){
+msg.textContent="Kirish xatosi: "+showError(error);
+}
+}
+
+/* ADMIN BUYURTMALARI VA ARXIV */
+async function loadAllOrders(view="active"){
+adminView=view;
+const area=document.getElementById("allOrders");
+area.textContent="Buyurtmalar yuklanmoqda...";
+
+try{
+let query=db.from("orders").select("*").order("created_at",{ascending:false});
+if(view==="archive")query=query.eq("status","completed");
+else query=query.neq("status","completed");
+
+const {data,error}=await query;
+if(error)throw error;
+
+area.innerHTML="";
+if(!data.length){
+area.textContent=view==="archive"?"Arxivda buyurtmalar yo‘q.":"Faol buyurtmalar yo‘q.";
+return;
+}
+
+const ids=[...new Set(data.map(o=>o.student_id))];
+const {data:profiles,error:profileError}=await db.from("profiles")
+.select("id,first_name,last_name").in("id",ids);
+if(profileError)throw profileError;
+
+const profileMap={};
+for(const p of profiles||[])profileMap[p.id]=p;
+
+for(const order of data){
+const div=document.createElement("div");
+div.className="order";
+
+const student=profileMap[order.student_id];
+const name=document.createElement("p");
+name.textContent="O‘quvchi: "+(student?(student.first_name+" "+student.last_name):"Ism-familiya topilmadi");
+
+const title=document.createElement("h3");
+title.textContent=order.service+" — "+order.topic;
+
+const desc=document.createElement("p");
+desc.textContent="Izoh: "+(order.description||"Yo‘q");
+
+const status=document.createElement("p");
+status.textContent="Holati: "+statusName(order.status);
+
+const price=document.createElement("input");
+price.type="number";
+price.min="0";
+price.value=order.price||0;
+price.setAttribute("aria-label","Buyurtma narxi");
+
+const select=document.createElement("select");
+const states=[
+["waiting_payment","To‘lov kutilmoqda"],
+["paid","To‘lov tasdiqlandi"],
+["processing","Jarayonda"],
+["completed","Bajarildi"],
+["cancelled","Bekor qilindi"]
+];
+
+states.forEach(([v,l])=>{
+const o=document.createElement("option");
+o.value=v;
+o.textContent=l;
+if(order.status===v)o.selected=true;
+select.appendChild(o);
+});
+
+const save=document.createElement("button");
+save.type="button";
+save.textContent="Holat va narxni saqlash";
+save.onclick=()=>updateOrder(order,select.value,price.value,save,status);
+
+const filesHeading=document.createElement("h4");
+filesHeading.textContent="Biriktirilgan fayllar";
+div.append(name,title,desc,status,price,select,save,filesHeading);
+
+const {data:files,error:fileError}=await db.from("order_files")
+.select("*").eq("order_id",order.id);
+if(fileError)throw fileError;
+
+for(const file of files||[]){
+const p=document.createElement("p");
+p.textContent=(file.file_type==="payment_receipt"?"TO‘LOV CHEKI — ":file.file_type==="completed"?"TAYYOR FAYL — ":"ODDIY FAYL — ")+file.file_name;
+const b=document.createElement("button");
+b.type="button";
+b.textContent="Ochish";
+b.onclick=()=>downloadFile(file.storage_path);
+div.append(p,b);
+}
+
+const uploadTitle=document.createElement("h4");
+uploadTitle.textContent="O‘quvchiga tayyor fayl yoki rasmlar yuborish";
+
+const input=document.createElement("input");
+input.type="file";
+input.multiple=true;
+input.accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip";
+
+const upload=document.createElement("button");
+upload.type="button";
+upload.textContent="Tayyor fayllarni yuborish";
+upload.onclick=()=>uploadCompletedFile(order,input,upload);
+
+div.append(uploadTitle,input,upload);
+area.appendChild(div);
+}
+}catch(error){
+area.textContent="Xatolik: "+showError(error);
+}
+}
+
+/* BUYURTMA HOLATINI O‘ZGARTIRISH */
+async function updateOrder(order,status,price,button,statusElement){
+if(status==="processing"&&order.status!=="paid"&&order.status!=="processing"){
+alert("Avval to‘lovni tasdiqlang.");
+return;
+}
+if(status==="completed"&&order.status!=="processing"&&order.status!=="completed"){
+alert("Avval buyurtmani Jarayonda holatiga o‘tkazing.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Saqlanmoqda...";
+
+try{
+const {data,error}=await db.from("orders").update({
+status:status,price:Number(price)||0
+}).eq("id",order.id).select("id,status,price").single();
+
+if(error)throw error;
+
+order.status=data.status;
+order.price=data.price;
+statusElement.textContent="Holati: "+statusName(data.status);
+
+if(data.status==="completed"){
+alert("Buyurtma bajarildi va arxivga o‘tkazildi.");
+await loadAllOrders("active");
+}else{
+alert("Buyurtma yangilandi.");
+}
+}catch(error){
+alert("Xatolik: "+showError(error));
+}finally{
+button.disabled=false;
+button.textContent="Holat va narxni saqlash";
+}
+}
+
+/* ADMIN TAYYOR FAYL YUBORISHI */
+async function uploadCompletedFile(order,input,button){
+const files=Array.from(input.files);
+if(!files.length){alert("Fayllarni tanlang.");return;}
+
+for(const file of files){
+if(file.size>20*1024*1024){
+alert(file.name+" 20 MB dan oshmasin.");
+return;
+}
+}
+
+button.disabled=true;
+button.textContent="Yuborilmoqda...";
+
+try{
+for(const file of files){
+const safeName=file.name.replace(/[^\w.\-]/g,"_");
+const path=order.student_id+"/"+order.id+"/completed_"+Date.now()+"_"+safeName;
+
+const {error:upError}=await db.storage.from("shukrona").upload(path,file);
+if(upError)throw upError;
+
+const {error:fileError}=await db.from("order_files").insert({
+order_id:order.id,
+file_name:file.name,
+storage_path:path,
+file_type:"completed"
+});
+if(fileError)throw fileError;
+}
+
+alert("Tayyor fayllar o‘quvchiga yuborildi!");
+input.value="";
+await loadAllOrders(adminView);
+}catch(error){
+alert("Xatolik: "+showError(error));
+}finally{
+button.disabled=false;
+button.textContent="Tayyor fayllarni yuborish";
+}
+}
+
+/* CHIQISH */
+async function logout(){
+await db.auth.signOut();
+currentUser=null;
+studentFirst="";
+studentLast="";
+showPage("start");
+}
+</script>
+</body>
+</html>
